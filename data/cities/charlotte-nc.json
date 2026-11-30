@@ -1,0 +1,74 @@
+{
+  "slug": "charlotte-nc",
+  "city": "Charlotte",
+  "state": "NC",
+  "state_name": "North Carolina",
+  "intro": "Charlotte's shared heat comes from three bathhouse-style venues within a few miles of Uptown: Sauna House's original-brick bathhouse in Wesley Heights, Sunday Hotsprings (formerly Bathhouse CLT) near Bank of America Stadium in South End, and Sauna Culture, a Finnish sauna and cold plunge studio in Cotswold. All three are co-ed or shared with swimsuits on and sell single visits without a membership. Private infrared and contrast suites, recovery studios and gym-attached plunge areas are not listed.",
+  "last_checked": "2026-11-30",
+  "venues": [
+    {
+      "name": "Sauna House Charlotte",
+      "neighborhood": "Wesley Heights (west of Uptown)",
+      "address": "1500 W Morehead St, Charlotte, NC 28208",
+      "sauna_type": [
+        "Bathhouse"
+      ],
+      "drop_in_price": "From $50 for a bathhouse visit (the exact rate is shown at booking); private rooms from $200; massage from $130",
+      "session_length": "About 2 hours",
+      "cold_plunge": "Two cold pools at 45-48°F per a local guide, plus a cold shower",
+      "schedule": "Sun 9am-10pm; Mon 12pm-10pm; Tue-Wed 5pm-10pm; Thu-Fri 12pm-10pm; Sat 9am-10pm. Co-ed, swimsuits required. Guests 18+, or 14+ with a legal guardian. Reservations and walk-ins taken; walk-ins depend on capacity.",
+      "booking_url": "https://www.saunahouse.com/pages/charlotte/book",
+      "source_urls": [
+        "https://www.saunahouse.com/pages/charlotte",
+        "https://www.saunahouse.com/pages/faq",
+        "https://cardinalpine.com/local/things-to-do/places-to-cold-plunge-in-charlotte/"
+      ],
+      "notes": "Finnish saunas, cold pools, a quiet salt room and heated lounge furniture in a 1934 warehouse between Rhino Market & Deli and Town Brewing. Towels, private showers and changing rooms provided; bring a swimsuit and a water bottle (no glass). Phones stay in your locker. Free lot plus street parking on Walnut Ave and Grandin Rd. Card held at booking and charged at checkout; cancellations within 24 hours are not possible and no-shows are charged in full. Heater type (wood or electric) is not stated.",
+      "last_checked": "2026-11-30"
+    },
+    {
+      "name": "Sunday Hotsprings",
+      "neighborhood": "South End (near Bank of America Stadium)",
+      "address": "420 W Palmer St, Charlotte, NC 28203",
+      "sauna_type": [
+        "Bathhouse",
+        "Steam room"
+      ],
+      "drop_in_price": "$55 for a 1-hour full-access pass; $80 for a 2-hour full-access pass",
+      "session_length": "1 hour or 2 hours (15-minute maximum per sauna stay under house rules)",
+      "cold_plunge": "Plunge pool at 45-55°F",
+      "schedule": "Open daily 9am-10pm. 18+ only. Shared bathhouse, swimsuits required. Reservation required; online bookings for groups of five or fewer. 15-minute late-arrival grace period.",
+      "booking_url": "https://sundayhotsprings.try.be/",
+      "source_urls": [
+        "https://sundayhotsprings.com/",
+        "https://sundayhotsprings.com/sauna",
+        "https://sundayhotsprings.com/cold-plunge",
+        "https://sundayhotsprings.com/rules",
+        "https://www.saunacityguide.com/charlotte/sunday-hot-springs/"
+      ],
+      "notes": "Opened as Bathhouse CLT. Wood-lined dry Hot Room at 195-220°F, a eucalyptus steam room at 110-120°F, a heated saltwater soaking pool, and indoor and outdoor lounges. A chilled towel is included; the 2-hour visit also includes a cup of kombucha. No phones or cameras. Parking is limited on stadium event days, so check the event schedule before booking. Cancel 24+ hours ahead for a refund. Heater type is not stated.",
+      "last_checked": "2026-11-30"
+    },
+    {
+      "name": "Sauna Culture",
+      "neighborhood": "Cotswold",
+      "address": "274 S Sharon Amity Rd, Unit 1, Charlotte, NC 28211",
+      "sauna_type": [
+        "Bathhouse"
+      ],
+      "drop_in_price": "$40 weekday / $50 weekend day pass",
+      "session_length": "90 minutes",
+      "cold_plunge": "Three individual cold plunges at about 55°F, 50°F and 45°F",
+      "schedule": "Mon-Tue 8:30am-8pm; Wed 7am-8pm; Thu 8:30am-8pm; Fri 7am-8pm; Sat-Sun 8:30am-6pm. Shared spaces are co-ed with swimsuits required. Booking recommended; walk-ins welcome when capacity allows, with a text waitlist. Minimum age Unknown.",
+      "booking_url": "https://sauna-culture.com/book",
+      "source_urls": [
+        "https://sauna-culture.com/",
+        "https://sauna-culture.com/sauna-day-pass-charlotte/",
+        "https://sauna-culture.com/faq",
+        "https://cardinalpine.com/local/things-to-do/places-to-cold-plunge-in-charlotte/"
+      ],
+      "notes": "Traditional Finnish-style sauna (not infrared) at 180-200°F; guests pour water on the stones, so ask the room first. Day pass includes the sauna, all three plunges, the lounge, towels and changing area. A private suite for up to four guests (90 minutes) is booked separately. Free parking out front. Cancel more than 24 hours ahead for a refund; later cancellations become account credit. Heater type (wood or electric) is not stated.",
+      "last_checked": "2026-11-30"
+    }
+  ]
+}
