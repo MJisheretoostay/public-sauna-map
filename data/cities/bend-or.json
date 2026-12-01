@@ -1,0 +1,76 @@
+{
+  "slug": "bend-or",
+  "city": "Bend",
+  "state": "OR",
+  "state_name": "Oregon",
+  "intro": "Bend's public heat is split between the river and the bathhouse. Gather Sauna House parks wood-fired mobile saunas at Riverbend Park from October to May, with dips in the Deschutes River; Flux Thermal Lounge on the west side is a hot-tub and cold-plunge bathhouse that adds a wood-fired sauna Friday to Sunday; and ChillWell, just north of downtown, sells single sessions in a traditional barrel sauna. All three take single visits without a membership. Gym and rec-center saunas, the hostel sauna at Bunk+Brew and private infrared rooms are not listed.",
+  "last_checked": "2026-12-01",
+  "venues": [
+    {
+      "name": "Gather Sauna House (Bend Riverside Sauna)",
+      "neighborhood": "Riverbend Park (west side, on the Deschutes River)",
+      "address": "Riverbend Park, 799 SW Columbia St, Bend, OR 97702",
+      "sauna_type": [
+        "Wood-fired",
+        "Mobile",
+        "Outdoor",
+        "Seasonal"
+      ],
+      "drop_in_price": "$45 per seat in a public session; private sessions $250 (Fern, up to 8) or $325 (Sage, up to 10)",
+      "session_length": "75 minutes",
+      "cold_plunge": "Deschutes River dips",
+      "schedule": "Seasonal, October to May; the 2026-2027 riverside season is open. Public (social) and private sessions are booked online; session times are listed only in the booking calendar. Gender policy and minimum age Unknown.",
+      "booking_url": "https://gathersaunahouse.as.me/",
+      "source_urls": [
+        "https://www.gathersaunahouse.com/",
+        "https://www.gathersaunahouse.com/locations",
+        "https://www.gathersaunahouse.com/book-sauna",
+        "https://www.bendparksandrec.org/park/riverbend-park/"
+      ],
+      "notes": "Cedar mobile saunas named Fern (6-8 people) and Sage (12-15 people) heated by wood stoves at 180-210°F. 15% of riverside session revenue goes to Bend Parks & Recreation. Towel rental is $10 for two towels. Cancellations with less than 48 hours' notice get no refund or transfer. Gather's second site, Hanai Sauna Garden on the east side, is private by appointment and summers, so it is not listed separately.",
+      "last_checked": "2026-12-01"
+    },
+    {
+      "name": "Flux Thermal Lounge",
+      "neighborhood": "West side (SW Century Dr)",
+      "address": "70 SW Century Dr, Suite 145, Bend, OR 97702",
+      "sauna_type": [
+        "Bathhouse",
+        "Wood-fired"
+      ],
+      "drop_in_price": "$45 drop-in (first visit $29); wood-fired sauna is a $20 add-on Fri-Sun",
+      "session_length": "No time limits",
+      "cold_plunge": "Three cold plunges at 45°F, 55°F and 60°F",
+      "schedule": "Tue-Sun 9am-9pm. Wood-fired sauna Fri-Sun only, lit around noon and tended until close depending on how busy it is. Social Lounge holds up to 25 guests; swimwear required. Ages 14+ (under 18 need a guardian waiver; ages 14-15 come with a parent, guardian or coach); a few special events are 18+. Booking encouraged; walk-ins welcome when space allows.",
+      "booking_url": "https://momence.com/appointments/appointment-reservation/307937?boardId=219998",
+      "source_urls": [
+        "https://flux-lounge.com/",
+        "https://flux-lounge.com/pricing/",
+        "https://flux-lounge.com/how-it-works/"
+      ],
+      "notes": "A hydrothermal lounge with three hot tubs (100-104°F) and three cold plunges; the sauna is an extra on weekends rather than the main draw. Towels, lockers, showers and bath products provided; bring a swimsuit. Screen-free: phones stay in the lockers. Beer, wine and tea available. Private lounges for up to 8 guests are $355 for 2 hours. Cancel or reschedule at least 24 hours ahead.",
+      "last_checked": "2026-12-01"
+    },
+    {
+      "name": "ChillWell",
+      "neighborhood": "North of downtown (across from Pioneer Park)",
+      "address": "1484 NW Wall St, Suite 130, Bend, OR 97703",
+      "sauna_type": [
+        "Barrel",
+        "Unknown heat source"
+      ],
+      "drop_in_price": "$35 traditional sauna session; $59 infrared sauna + cold plunge session (includes the traditional sauna when booked Community Side); guest add-on $10-$20",
+      "session_length": "About 55 minutes for a traditional sauna session; 1 hour for sauna + cold plunge",
+      "cold_plunge": "Cold plunge with the $59 sauna + cold plunge session; Unknown for the $35 traditional-sauna-only session",
+      "schedule": "Tue-Sun 9am-8:30pm, closed Monday. Book online, by phone or in person; walk-ins and same-day visits welcome but not guaranteed. Bathing suit required. Minimum age for the sauna Unknown (the site states 18+ for floats).",
+      "booking_url": "https://chillwellbend.floathelm.com/booking",
+      "source_urls": [
+        "https://chillwellbend.com/",
+        "https://chillwellbend.com/faq/",
+        "https://chillwellbend.floathelm.com/store"
+      ],
+      "notes": "A float, infrared and cold plunge studio that also runs a traditional barrel sauna (water over rocks) for up to four people, with a fire pit and patio outside. Sauna + cold plunge bookings get a dedicated infrared sauna and plunge; guests who book the Community Side may also use the barrel sauna. Heater type (wood or electric) is not stated. Towels and showers provided. Cancellations with less than 24 hours' notice cost $25; no-shows pay the full session.",
+      "last_checked": "2026-12-01"
+    }
+  ]
+}
