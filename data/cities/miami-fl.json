@@ -1,0 +1,101 @@
+{
+  "slug": "miami-fl",
+  "city": "Miami",
+  "state": "FL",
+  "state_name": "Florida",
+  "intro": "Miami's public heat leans Russian. The Russian & Turkish Baths have run a walk-in banya in the lower lobby of Miami Beach's Castle Beach Club since 1994, and two more banyas sit about 20 miles north in Hollywood: Federal Spa on Federal Highway and Beach Banya inside the Red Pelican on the Hollywood Broadwalk. Grotto, a new social bathhouse in Wynwood with an aufguss sauna, opened to members on December 1, 2026. Recovery studios, gyms, hotel spas and infrared-only rooms are not listed.",
+  "last_checked": "2026-12-02",
+  "venues": [
+    {
+      "name": "Russian & Turkish Baths Miami",
+      "neighborhood": "Mid-Beach, Miami Beach (lower lobby of the Castle Beach Club, on the ocean)",
+      "address": "5445 Collins Ave, Miami Beach, FL 33140",
+      "sauna_type": [
+        "Russian banya",
+        "Finnish sauna (heat source unknown)",
+        "Steam room",
+        "Bathhouse"
+      ],
+      "drop_in_price": "$65 day admission; multi-visit cards $275 (5), $475 (10), $625 (15), $750 (20), $950 (30)",
+      "session_length": "All day (admission covers every amenity for the day; stay as long as you like)",
+      "cold_plunge": "34° cold plunge tank (bucket pours) outside the Russian Room, cold chamber, ice-cold showers in the Turkish room and Swedish high-pressure cold showers",
+      "schedule": "Open 365 days a year. Daily 12pm-10pm co-ed; extra men-only hours Thursday and Sunday 8am-12pm. 18+ only. Walk-ins only: no reservations for the baths, massages or treatments.",
+      "booking_url": "https://www.russianandturkishbaths.com/admission-card",
+      "source_urls": [
+        "https://www.russianandturkishbaths.com/",
+        "https://www.russianandturkishbaths.com/hours",
+        "https://www.russianandturkishbaths.com/admission-card",
+        "https://www.russianandturkishbaths.com/miami-amenities"
+      ],
+      "notes": "Sister bathhouse of the East 10th Street baths in New York; admission cards work in both cities (New York only on Boris weeks) and never expire, but all sales are final. The Russian Room's rock-walled furnace holds 15 tons of rock heated overnight. Also a redwood dry sauna, Turkish hammam, aromatherapy steam room, infrared and amethyst saunas, an ocean-water jacuzzi, a pool and beach access. Massages, platza and scrubs cost extra; gratuity is cash only. Bring a receipt for anything bought online. $100 fine for a lost key.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "name": "Grotto Baths",
+      "neighborhood": "Wynwood, Miami",
+      "address": "325 NW 28th St, Miami, FL 33127",
+      "sauna_type": [
+        "Bathhouse",
+        "Sauna (heat source unknown)",
+        "Steam room",
+        "Infrared"
+      ],
+      "drop_in_price": "Unknown (day passes are priced per start time in the booking calendar; the site shows only a Black Friday offer of two day passes for $100)",
+      "session_length": "No time limit (most guests stay 1-2 hours); no re-entry",
+      "cold_plunge": "Cold plunges kept at 40-50°F",
+      "schedule": "Opened to members December 1, 2026; reservations required for every visit. Co-ed, 21+ only. Bathing attire required (bottoms always; topless optional). Phone-free thermal areas. Opening hours Unknown on the venue's site.",
+      "booking_url": "https://www.grottobaths.com/book",
+      "source_urls": [
+        "https://www.grottobaths.com/",
+        "https://www.grottobaths.com/baths",
+        "https://www.grottobaths.com/faq",
+        "https://www.saunanews.com/article/grotto-baths-social-bathhouse-miami-wynwood"
+      ],
+      "notes": "A new social bathhouse with a ceremonial sauna (up to 185°F) hosting guided aufguss sessions, a full-spectrum infrared sauna, a 104-113°F steam room, a saltwater mineral pool, a thermal pool, an outdoor lounge and an alcohol-free cafe. Sauna heater type is not stated. Towels, slippers and toiletries provided; bring a swimsuit and a non-glass water bottle. Cashless. Day-pass cancellations under 24 hours are charged in full. Opening coverage (SaunaNews) reports regular day passes from December 7, 2026.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "name": "Federal Spa & Restaurant",
+      "neighborhood": "Hollywood (Broward County, about 20 miles north of downtown Miami)",
+      "address": "1203 N Federal Hwy, Hollywood, FL",
+      "sauna_type": [
+        "Russian banya",
+        "Finnish sauna (heat source unknown)",
+        "Steam room",
+        "Bathhouse"
+      ],
+      "drop_in_price": "$80 Mon-Thu, $100 Fri-Sun (daily admission)",
+      "session_length": "No time limit",
+      "cold_plunge": "40°F cold plunge pool and cold shock showers",
+      "schedule": "Spa and outdoor area daily 12pm-10pm, adults only (16+). Walk-ins accepted. Private spa bookings 9am-12pm.",
+      "booking_url": "https://app.acuityscheduling.com/schedule/9f78f00b",
+      "source_urls": [
+        "https://www.federalspa.com/",
+        "https://www.federalspa.com/traditional-banya",
+        "https://www.federalspa.com/freezing-cold-plunge-pool"
+      ],
+      "notes": "Traditional banya, Finnish sauna, steam room, Japanese bath, indoor and outdoor jacuzzis (104°F), an outdoor pool and an outdoor bar. The on-site restaurant is open to all without spa admission. Heater types for the banya and sauna are not stated. Sign the online waiver before visiting to save time. The online booking link is for private spa mornings; regular visits are walk-in.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "name": "Beach Banya at the Red Pelican",
+      "neighborhood": "Hollywood Beach (on the Broadwalk, about 20 miles north of Miami Beach)",
+      "address": "230 N Broadwalk, Hollywood, FL 33019",
+      "sauna_type": [
+        "Russian banya",
+        "Steam room"
+      ],
+      "drop_in_price": "$65 per adult, $50 per child 10+ (public sessions; plus tax and 18% service charge)",
+      "session_length": "Unknown for public sessions",
+      "cold_plunge": "Ozonated cold plunge at 37°F",
+      "schedule": "Public walk-in hours: Tuesday 6pm-11pm, Wednesday 11am-3pm, Friday 6pm-11pm (call ahead for walk-in). The same page's FAQ says the banya is by appointment only with 24 hours' notice; private sessions run most of the day and night. Ages 10+ for public sessions; gender policy Unknown.",
+      "booking_url": "https://app.acuityscheduling.com/schedule/64b8a231",
+      "source_urls": [
+        "https://www.redpelicanbar.com/sauna/",
+        "https://beachbanya.com/"
+      ],
+      "notes": "A Russian banya with venik (bath-broom) service inside a beachfront bar and hookah lounge; guests can step out to the beach during their time. Packages include free parking, a fruit platter, tea and honey, towels and robes. Add-ons: venik $25, slippers $5, essential oils $7. Private sessions start at $150/hour for one person (2-hour minimum for groups). Heater type is not stated. Phone 954-921-7333.",
+      "last_checked": "2026-12-02"
+    }
+  ]
+}
