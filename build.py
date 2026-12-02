@@ -64,6 +64,21 @@ def validate(cities):
             for u in [v.get("booking_url", "")] + list(v.get("source_urls", [])):
                 if not str(u).startswith("https://"):
                     errors.append(f"{vw}: URL must start with https:// -> {u}")
+            if "featured" in v and not isinstance(v.get("featured"), bool):
+                errors.append(f"{vw}: 'featured' must be a boolean if present")
+            photo = v.get("featured_photo") or ""
+            if photo:
+                if not isinstance(photo, str):
+                    errors.append(f"{vw}: 'featured_photo' must be a string if present")
+                elif photo.startswith("http://"):
+                    errors.append(f"{vw}: 'featured_photo' URL must start with https://")
+                elif photo.startswith("https://"):
+                    pass
+                else:
+                    rel = photo[len("static/"):] if photo.startswith("static/") else photo.lstrip("/")
+                    disk = os.path.join(ROOT, "static", rel)
+                    if not os.path.isfile(disk):
+                        errors.append(f"{vw}: featured_photo file not found: static/{rel}")
             text = json.dumps(v)
             m = HEALTH_WORDS.search(text)
             if m: errors.append(f"{vw}: possible health claim word '{m.group(0)}' - remove it")
@@ -125,31 +140,60 @@ def top_tags(c, n=8):
                   if not t.lower().startswith(('heat source', 'sauna (', 'cedar sauna')))
     return [t for t, _ in sorted(cnt.items(), key=lambda x: (-x[1], x[0]))][:n]
 
+def is_featured(v):
+    return v.get("featured") is True
+
+def display_venues(c):
+    """Featured venues first; otherwise keep the file order."""
+    return sorted(c["venues"], key=lambda v: 0 if is_featured(v) else 1)
+
+def featured_photo_src(site, v):
+    photo = (v.get("featured_photo") or "").strip()
+    if not photo:
+        return ""
+    if photo.startswith("https://"):
+        return photo
+    rel = photo[len("static/"):] if photo.startswith("static/") else photo.lstrip("/")
+    return bp(site, "/" + rel)
+
 def city_page(site, c):
-    n = len(c["venues"])
+    venues = display_venues(c)
+    n = len(venues)
     title = f"Public Saunas in {c['city']}, {c['state']}: {n} Drop-In Saunas & Bathhouses ({c['last_checked'][:4]})"
     desc = (f"{n} drop-in saunas, bathhouses and banyas in {c['city']}, {c['state_name']}: prices, session lengths, "
             f"cold plunge options and booking links, checked {c['last_checked']}.")
-    rows = "".join(f"<tr><td><a href='#v{i}'>{esc(v['name'])}</a></td><td>{esc(', '.join(v['sauna_type']))}</td>"
-                   f"<td>{esc(v['drop_in_price'])}</td><td>{esc(v['session_length'])}</td></tr>"
-                   for i, v in enumerate(c["venues"]))
+    rows = []
+    for i, v in enumerate(venues):
+        badge = ' <span class="badge-featured">Featured</span>' if is_featured(v) else ""
+        trcls = ' class="featured"' if is_featured(v) else ""
+        rows.append(f"<tr{trcls}><td><a href='#v{i}'>{esc(v['name'])}</a>{badge}</td><td>{esc(', '.join(v['sauna_type']))}</td>"
+                    f"<td>{esc(v['drop_in_price'])}</td><td>{esc(v['session_length'])}</td></tr>")
+    rows = "".join(rows)
     cards = ""
-    for i, v in enumerate(c["venues"]):
+    for i, v in enumerate(venues):
         tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in v["sauna_type"])
         srcs = " &middot; ".join(f'<a href="{esc(u)}" rel="nofollow">{esc(u)}</a>' for u in v["source_urls"])
         notes = fact("Notes", v["notes"]) if v.get("notes") else ""
-        cards += f"""<article class="venue" id="v{i}"><h3>{esc(v['name'])}</h3>
+        badge = ' <span class="badge-featured">Featured</span>' if is_featured(v) else ""
+        art_cls = "venue featured" if is_featured(v) else "venue"
+        photo = ""
+        src = featured_photo_src(site, v) if is_featured(v) else ""
+        if src:
+            photo = f'<img class="venue-photo" src="{esc(src)}" alt="{esc(v["name"])}">\n'
+        # Paid featured booking links are labeled sponsored; free listings stay nofollow.
+        link_rel = "sponsored" if is_featured(v) else "nofollow"
+        cards += f"""<article class="{art_cls}" id="v{i}"><h3>{esc(v['name'])}{badge}</h3>
 <div class="muted">{esc(v['neighborhood'])} &middot; {esc(v['address'])}</div>
-<div class="tags">{tags}</div>
+{photo}<div class="tags">{tags}</div>
 <dl class="facts">{fact('Drop-in price', v['drop_in_price'])}{fact('Session length', v['session_length'])}
 {fact('Cold plunge', v['cold_plunge'])}{fact('Schedule / who', v['schedule'])}{notes}
 {fact('Last checked', v['last_checked'])}</dl>
-<a class="btn" href="{esc(v['booking_url'])}" rel="nofollow">Book / venue site</a>
+<a class="btn" href="{esc(v['booking_url'])}" rel="{link_rel}">Book / venue site</a>
 <div class="sources">Sources: {srcs}</div></article>"""
     schema = {"@context": "https://schema.org", "@type": "ItemList",
               "name": f"Public saunas in {c['city']}, {c['state']}",
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": venue_schema(v, c)}
-                                  for i, v in enumerate(c["venues"])]}
+                                  for i, v in enumerate(venues)]}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": site["base_url"] + "/"},
         {"@type": "ListItem", "position": 2, "name": "Cities", "item": site["base_url"] + "/cities/"},
@@ -157,12 +201,16 @@ def city_page(site, c):
          "item": f"{site['base_url']}/cities/{c['slug']}/"}]}
     head = (f'<script type="application/ld+json">{json.dumps(schema)}</script>\n'
             f'<script type="application/ld+json">{json.dumps(crumbs)}</script>')
+    featured_note = ""
+    if any(is_featured(v) for v in venues):
+        featured_note = ('\n<p class="notice featured-note">A <span class="badge-featured">Featured</span> badge marks a paid placement at the top of this page. '
+                         "It does not change the facts in a listing.</p>")
     body = f"""<section class="hero"><div class="wrap">
 <div class="crumbs" style="color:#f3d2c0"><a href="{bp(site, '/')}" style="color:#f3d2c0">Home</a> / <a href="{bp(site, '/cities/')}" style="color:#f3d2c0">Cities</a></div>
 <h1>Public saunas in {esc(c['city'])}, {esc(c['state'])}</h1>
 <p>{esc(c['intro'])}</p></div></section>
 <main><div class="wrap">
-<p class="notice">{n} venues, each checked against the venue's own website on {esc(c['last_checked'])}. Fields we could not confirm are marked <span class="unknown">Unknown</span>. Prices and hours change, so confirm before you go.</p>
+<p class="notice">{n} venues, each checked against the venue's own website on {esc(c['last_checked'])}. Fields we could not confirm are marked <span class="unknown">Unknown</span>. Prices and hours change, so confirm before you go.</p>{featured_note}
 <h2>At a glance</h2>
 <div class="compare-wrap"><table class="compare"><thead><tr><th>Venue</th><th>Type</th><th>Drop-in</th><th>Session</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2>Venues</h2>{cards}
@@ -180,7 +228,16 @@ def build():
         print(f"OK: {len(cities)} cities, {sum(len(c['venues']) for c in cities)} venues"); return
     if os.path.exists(DIST): shutil.rmtree(DIST)
     os.makedirs(DIST)
-    shutil.copy(os.path.join(ROOT, "static", "style.css"), DIST)
+    static_dir = os.path.join(ROOT, "static")
+    for dirpath, _, files in os.walk(static_dir):
+        for fn in files:
+            if fn.startswith("."):
+                continue
+            src = os.path.join(dirpath, fn)
+            rel = os.path.relpath(src, static_dir)
+            dst = os.path.join(DIST, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
     urls = []
     def write(path, title, desc, body, head=""):
         out = os.path.join(DIST, path.strip("/"), "index.html") if path != "/" else os.path.join(DIST, "index.html")
@@ -227,16 +284,17 @@ def build():
 <p>To be upfront: this site is built and maintained with the help of AI tools. Listings are researched from each venue's own website (sometimes supplemented by a reputable local guide), and every listing links to its sources and shows the date it was last checked. We do not visit every venue in person. If we can't confirm a detail, we mark it <span class="unknown">Unknown</span>.</p>
 <h2>What we don't do</h2>
 <ul><li>We don't make health or medical claims. Talk to a doctor if you have questions about whether sauna or cold water is right for you.</li>
-<li>Venues don't pay to be listed, and listings aren't ranked by payment.</li></ul>
+<li>Every venue is listed for free. A clearly labeled Featured spot at the top of a city page is an optional paid placement; it does not change the facts in a listing, or whether a venue is included. No venues are featured right now.</li></ul>
 <h2>Money</h2>
-<p>The site may eventually earn money through affiliate links in home sauna and cold plunge buying guides. See the <a href="{bp(site, '/affiliate-disclosure/')}">affiliate disclosure</a>. Currently active affiliate links: Sweaty Yeti and Topture.</p>
+<p>The site may earn money from optional paid Featured spots on city pages, and through affiliate links in home sauna and cold plunge buying guides. See the <a href="{bp(site, '/affiliate-disclosure/')}">affiliate disclosure</a>. Currently active affiliate links: Sweaty Yeti and Topture.</p>
 <h2>Corrections</h2><p>Venues change prices, hours and locations often. If something is wrong, we want to fix it. A contact address is coming soon.</p>
 </div></main>""")
     write("/affiliate-disclosure/", f"Affiliate Disclosure | {site['name']}", f"How {site['name']} may earn money through affiliate links.",
           f"""<section class="hero"><div class="wrap"><h1>Affiliate disclosure</h1></div></section><main><div class="wrap">
 <p>Some pages on {esc(site['name'])} may contain affiliate links, mainly in sections about home saunas and cold plunges. If you click one and make a purchase, we may earn a commission at no extra cost to you. Affiliate links are marked with <code>rel="sponsored"</code>.</p>
 <p><strong>Current status:</strong> affiliate links with Sweaty Yeti and Topture are active. Other links marked "PLACEHOLDER" don't go anywhere yet.</p>
-<p>Affiliate relationships never affect which public saunas are listed or how they're described. Venue listings are not paid placements.</p>
+<p>Affiliate relationships never affect which public saunas are listed or how they're described.</p>
+<p>Every venue is listed for free. A clearly labeled Featured spot, when used, is a paid placement at the top of a city page. It does not change a listing's facts. No venues are featured at this time.</p>
 <p>As an independent site, we follow the U.S. FTC's guidance on endorsements and disclosures.</p>
 </div></main>""")
     # 404, robots, sitemap

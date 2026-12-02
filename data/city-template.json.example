@@ -18,7 +18,9 @@
       "booking_url": "https://...",
       "source_urls": ["https://venue-own-site...", "https://optional-reputable-guide..."],
       "notes": "Optional short practical notes (parking, what to bring). No health claims.",
-      "last_checked": "YYYY-MM-DD"
+      "last_checked": "YYYY-MM-DD",
+      "featured": false,
+      "featured_photo": ""
     }
   ]
 }

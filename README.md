@@ -36,6 +36,10 @@ Preview: `cd dist && python3 -m http.server 8765` then open http://localhost:876
    spots common health-claim words.
 6. Run `python3 build.py`. Fix any DATA ERRORS it prints (missing fields, non-https URLs, health words,
    bad slug/date, fewer than 3 venues).
+
+Optional paid placement: a venue may include `"featured": true` and, if you have one, `"featured_photo"`
+(an https URL or a path under `static/`, e.g. `photos/venue.jpg`). Featured venues are pinned at the top of
+the city page with a Featured badge. Leave both off unless a venue has an active paid Featured spot.
 7. Spot-check: serve `dist/`, open the new city page, and confirm every booking/source URL returns HTTP 200.
 8. Deploy `dist/` (once hosting is set up) and send a one-line report: city, venue count, notable gaps.
 
